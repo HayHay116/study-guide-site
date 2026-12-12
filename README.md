@@ -43,6 +43,7 @@ node clicktest.js "$PWD/dist/_sample.html" /tmp/shots
 | `CLAUDE.md` | The agent's workflow (phases 1 to 5) |
 | `HANDOFF.md` | Locked decisions, lessons learned, and a per-course run log |
 | `PROMPT.md` | The prompt to start a new course |
+| `ROADMAP.md` | Planned ideas (one searchable site for all courses) |
 | `courses/_sample/` | Minimal example course |
 | `vendor/` | KaTeX 0.16.11 (MIT, see `vendor/KATEX-LICENSE`) |
 
