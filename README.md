@@ -9,6 +9,9 @@ Each guide has three pages that can be shown side by side:
 
 Plus a test timer, light/dark mode, and progress saved in the browser. The output is one `.html` file with no network access needed (KaTeX is inlined).
 
+## Future plans
+The plan is one site that holds every course's guide, with search across courses from a main menu, and trusted collaborators adding their own guides. It isn't built yet; see [ROADMAP.md](ROADMAP.md).
+
 ## Requirements
 - Python 3.8+ (standard library only)
 - For the click test: Node.js with Playwright and Chromium (`npm i playwright && npx playwright install chromium`)
@@ -43,6 +46,7 @@ node clicktest.js "$PWD/dist/_sample.html" /tmp/shots
 | `CLAUDE.md` | The agent's workflow (phases 1 to 5) |
 | `HANDOFF.md` | Locked decisions, lessons learned, and a per-course run log |
 | `PROMPT.md` | The prompt to start a new course |
+| `ROADMAP.md` | Planned: one searchable site for all courses |
 | `ROADMAP.md` | Planned ideas (one searchable site for all courses) |
 | `courses/_sample/` | Minimal example course |
 | `vendor/` | KaTeX 0.16.11 (MIT, see `vendor/KATEX-LICENSE`) |
