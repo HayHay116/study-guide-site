@@ -1,0 +1,7 @@
+{
+  "course": "_sample",
+  "topics": [
+    { "id": "work-energy", "title": "Work-energy principle", "source": "Sample slides p.1" },
+    { "id": "impulse", "title": "Impulse-momentum", "source": "Sample slides p.2" }
+  ]
+}

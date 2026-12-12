@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study guide</title>
+<style>/*__KATEX_CSS__*/</style>
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#6b6a65;--card:#fff;--line:#dcdad2;--acc:#b3261e;--accbg:#fbe9e7;--ok:#1b6e3c;--okbg:#e6f4ea;
+  --paper:#fffdf7;--ink:#1f1e1b;--def:#1f5fae;--defbg:#eef4fc;--prin:#1b6e3c;--prinbg:#eaf6ee;--rem:#a35a00;--rembg:#fdf3e4;--err:#b3261e;--errbg:#fbe9e7;
+  --hit:#ffe27a;--cur:#ff9d3b;--bar:50px;color-scheme:light}
+[data-theme=dark]{--bg:#17171a;--fg:#e8e6df;--mut:#9a988f;--card:#202024;--line:#38383d;--acc:#ff8a80;--accbg:#3a2220;--ok:#7bd89a;--okbg:#1d3326;
+  --paper:#1c1c1f;--ink:#e8e6df;--def:#8cb8ff;--defbg:#1d2738;--prin:#7bd89a;--prinbg:#1d3326;--rem:#ffbe6b;--rembg:#33281a;--err:#ff8a80;--errbg:#3a2220;
+  --hit:#7a6510;--cur:#a8561a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif}
+button{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px}
+button:hover:not(:disabled){border-color:var(--acc)}
+button:disabled{opacity:.55;cursor:not-allowed}
+input{font:inherit;color:var(--fg)}
+a{color:var(--def)}
+:focus-visible{outline:2px solid var(--def);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:5;height:var(--bar);background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;padding:0 16px}
+header h1{font-size:15px;margin:0;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+label.ctl{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center;white-space:nowrap;cursor:pointer}
+label.pg{color:var(--fg)}
+
+/* layout: nav + page columns */
+.layout{display:flex;height:calc(100vh - var(--bar))}
+nav{width:250px;flex:none;overflow:auto;padding:14px 12px;border-right:1px solid var(--line);font-size:13.5px}
+nav[hidden]{display:none}
+nav a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav a:hover{background:var(--accbg)}
+nav .grp{margin:12px 8px 4px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+#pages{flex:1;min-width:0;display:flex}
+.col{max-width:var(--w,none);margin:0 auto}
+.page{flex:1 1 0;min-width:0;overflow:auto;padding:20px 24px 90px;border-left:1px solid var(--line)}
+.page:first-child{border-left:0}
+.page[hidden]{display:none}
+.ptitle{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:0 0 12px}
+#empty{margin:40px auto;color:var(--mut)}
+@media (max-width:820px){nav{display:none}.layout,#pages{display:block;height:auto}.page{border-left:0;border-top:1px solid var(--line)}}
+
+/* lecture-notes sections */
+.col{font-family:Charter,"Iowan Old Style",Georgia,"Times New Roman",serif;font-size:17px;line-height:1.6}
+section.topic{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:28px 36px;margin:0 0 22px;box-shadow:0 1px 3px rgba(0,0,0,.08);scroll-margin-top:64px}
+section.topic>h2{font-size:25px;font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:0 0 10px}
+section.topic h3{font-size:19px;margin:26px 0 8px;border-bottom:1px solid var(--line);padding-bottom:3px}
+section.topic h4{font-size:16px;margin:18px 0 6px}
+section.topic.flash{animation:flash 1.6s}
+@keyframes flash{0%,40%{box-shadow:0 0 0 3px var(--def)}100%{box-shadow:0 1px 3px rgba(0,0,0,.08)}}
+.goals{font-style:italic;color:var(--mut);margin:4px 0 12px}
+.tag:not(.katex .tag){display:inline-block;font:11px/1.6 system-ui,sans-serif;padding:2px 8px;border-radius:99px;background:var(--accbg);color:var(--acc);margin:2px 6px 2px 0}
+.srcs{margin-top:18px}
+.box{border-left:4px solid var(--acc);background:var(--accbg);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.def,.prin,.rem,.err{border-left:4px solid;padding:8px 14px;margin:12px 0;border-radius:0 6px 6px 0}
+.def{border-color:var(--def);background:var(--defbg)}.def::before{content:"Definition. ";font-weight:700;color:var(--def)}
+.prin{border-color:var(--prin);background:var(--prinbg)}.prin::before{content:"Principle. ";font-weight:700;color:var(--prin)}
+.rem{border-color:var(--rem);background:var(--rembg)}.rem::before{content:"Remark. ";font-weight:700;color:var(--rem)}
+.err{border-color:var(--err);background:var(--errbg)}.err::before{content:"Solution manual check. ";font-weight:700;color:var(--err)}
+.step{margin:14px 0 2px}.step b{color:var(--def)}
+.ans{border:2px solid var(--ink);padding:6px 12px;border-radius:6px;display:inline-block;margin:8px 0}
+.exq{margin:18px 0 6px;font-weight:700}
+.math{padding:2px 6px;margin:8px 0;overflow-x:auto}
+ul.mn{padding-left:20px}ul.mn li{margin:4px 0}
+figure{margin:10px 0;text-align:center}
+figure img{max-width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
+figcaption{font-size:12px;color:var(--mut);font-family:system-ui,sans-serif}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+table.t th{background:var(--bg)}
+.tw{overflow-x:auto}
+svg{max-width:100%;height:auto}
+svg text{fill:currentColor}
+
+/* LaTeX: $...$ inline, $$...$$ display; rendered by the inlined KaTeX */
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.katex-error{color:var(--err);border-bottom:1px dotted var(--err)}
+
+/* problems */
+.prob{border-top:1px solid var(--line);padding:14px 0 16px}
+.prob:first-of-type{border-top:0}
+.prob .head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:13px system-ui,sans-serif}
+.prob .head .sp{flex:1}
+.diff{font-weight:700;border-radius:99px;padding:2px 8px;color:#fff;background:#5c7a3a;cursor:help;font-size:11px}
+.diff.d2{background:#7c8a2a}.diff.d3{background:#b07a12}.diff.d4{background:#b5531c}.diff.d5{background:#a3271e}
+.tiers{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tiers button[aria-expanded=true]{border-color:var(--ok);background:var(--okbg)}
+.tiers .stuck{margin-left:auto;border-color:var(--acc);color:var(--acc)}
+.panel{border:1px solid var(--line);border-radius:8px;padding:6px 14px 10px;margin:8px 0;background:var(--paper)}
+.panel>.lbl{font:600 13px system-ui,sans-serif;color:var(--mut);margin:4px 0}
+.badge{font:11px system-ui,sans-serif;border:1px solid var(--ok);color:var(--ok);border-radius:99px;padding:1px 7px;margin-left:6px}
+
+/* concept search */
+.ctools{position:sticky;top:-20px;z-index:2;background:var(--bg);margin:-20px -24px 16px;padding:12px 24px 10px;border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center}
+.ctools input{flex:1;min-width:0;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:14px}
+#hitn{font-size:13px;color:var(--mut);min-width:4.5em;text-align:center}
+mark.hit{background:var(--hit);color:inherit;border-radius:3px}
+mark.hit.cur{background:var(--cur)}
+
+/* equation sheet */
+.sheet-tools{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mut);margin-bottom:10px}
+.sheet{columns:18em;column-gap:22px;column-rule:1px solid var(--line);font-size:13px;line-height:1.35}
+.sheet h3{font-size:14px;margin:6px 0 3px;break-after:avoid}
+.sheet p,.sheet ul{margin:2px 0}
+.sheet td,.sheet th{border:1px solid var(--line);padding:2px 6px}
+#pdf{width:100%;height:calc(100vh - var(--bar) - 90px);border:1px solid var(--line);border-radius:6px}
+
+/* timer */
+#timer{position:fixed;left:14px;bottom:14px;z-index:10;display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;box-shadow:0 4px 18px #0002;font-size:13px}
+#timer input[type=number]{width:4.2em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+#tdisp{font:700 20px/1 ui-monospace,Menlo,Consolas,monospace;min-width:4.2ch;text-align:center}
+#timer.run #tdisp{color:var(--def)}
+#timer.alarm{background:var(--err);color:#fff;border-color:var(--err);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.55}}
+
+@media print{
+  :root,[data-theme=dark]{--bg:#fff;--fg:#000;--card:#fff;--paper:#fff;--ink:#000;--line:#999;color-scheme:light}
+  header,nav,#timer,.ctools,.tiers,.prob .head button,.sheet-tools{display:none!important}
+  .layout,#pages{display:block;height:auto}
+  .page{overflow:visible;height:auto;border:0;padding:0}
+  section.topic{box-shadow:none;border:0;padding:0}
+  .prob{break-inside:avoid}
+  body.print-sheet #pages>:not(#pg-sheet){display:none!important}
+  body.print-sheet .sheet{columns:3;column-gap:12px;font-size:7.5pt;line-height:1.25}
+  body.print-sheet .ptitle{display:none}
+  @page{size:letter;margin:.35in}
+}
+</style>
+</head>
+<body>
+<header>
+  <button id="navbtn" title="Show or hide the contents" aria-label="Contents">☰</button>
+  <h1 id="title"></h1>
+  <label class="ctl pg"><input type="checkbox" data-page="concepts"> Concepts</label>
+  <label class="ctl pg"><input type="checkbox" data-page="problems"> Problems</label>
+  <label class="ctl pg"><input type="checkbox" data-page="sheet"> Equation Sheet</label>
+  <label class="ctl">Width <input id="w" type="range" min="600" max="1600" step="50"><span id="wv"></span></label>
+  <button id="th"></button>
+</header>
+<div class="layout">
+  <nav id="toc" aria-label="Contents"></nav>
+  <main id="pages">
+    <section class="page" id="pg-concepts">
+      <div class="ctools">
+        <input id="q" type="search" placeholder="Search concepts (press /)" aria-label="Search concepts">
+        <span id="hitn"></span>
+        <button id="prev" title="Previous match (Shift+Enter)">↑</button>
+        <button id="next" title="Next match (Enter)">↓</button>
+      </div>
+      <div class="col"><div id="clist"></div></div>
+    </section>
+    <section class="page" id="pg-problems"><div class="col"><p class="ptitle">Problems</p><p class="goals" id="scale"></p><div id="plist"></div></div></section>
+    <section class="page" id="pg-sheet"><p class="ptitle">Equation Sheet</p><div id="sheet"></div></section>
+    <p id="empty" hidden>Tick a page in the top bar.</p>
+  </main>
+</div>
+<div id="timer" aria-label="Exam timer">
+  <input id="tmin" type="number" min="1" max="600" aria-label="Minutes">min
+  <span id="tdisp" aria-live="polite"></span>
+  <button id="tstart">Start</button><button id="tpause">Pause</button><button id="treset">Reset</button>
+  <label class="ctl" title="Beep at zero"><input id="tbeep" type="checkbox"> beep</label>
+</div>
+
+<script id="content" type="application/json">/*__CONTENT__*/</script>
+<script>/*__KATEX__*/</script>
+<script>
+"use strict";
+const C = JSON.parse(document.getElementById("content").textContent);
+const KEY = "studyguide:" + C.course;
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => { const d = el("div"); d.textContent = s; return d.innerHTML; };
+let S; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
+S.pages = S.pages || { problems: true, concepts: true, sheet: true };
+S.probs = S.probs || {};
+S.timer = S.timer || { min: 25, beep: true };
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+document.title = C.title;
+$("#title").textContent = C.title;
+
+/* ---------- theme, width, nav ---------- */
+const root = document.documentElement;
+function theme(t) { root.dataset.theme = t; $("#th").textContent = t === "dark" ? "Light" : "Dark"; }
+theme(S.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+$("#th").onclick = () => { S.theme = root.dataset.theme === "dark" ? "light" : "dark"; theme(S.theme); save(); };
+const w = $("#w");  // max position = full column width (the default)
+function width(v) {
+  w.value = v; const full = v >= +w.max;
+  root.style.setProperty("--w", full ? "none" : v + "px"); $("#wv").textContent = full ? "Full" : v + "px";
+}
+width(S.width || +w.max);
+w.oninput = () => { S.width = +w.value; width(S.width); save(); };
+const nav = $("#toc");
+nav.hidden = !!S.navHidden;
+$("#navbtn").onclick = () => { S.navHidden = nav.hidden = !nav.hidden; save(); };
+
+/* ---------- page toggles ---------- */
+const PAGES = ["problems", "concepts", "sheet"];
+function applyPages() {
+  let n = 0;
+  for (const p of PAGES) {
+    $("#pg-" + p).hidden = !S.pages[p];
+    $(`input[data-page=${p}]`).checked = !!S.pages[p];
+    n += !!S.pages[p];
+  }
+  $("#empty").hidden = n > 0;
+  save();
+}
+document.querySelectorAll("input[data-page]").forEach(cb =>
+  cb.addEventListener("change", () => { S.pages[cb.dataset.page] = cb.checked; applyPages(); }));
+applyPages();
+function go(page, id) {
+  if (!S.pages[page]) { S.pages[page] = true; applyPages(); }
+  const sec = document.getElementById(id);
+  if (!sec) return;
+  sec.scrollIntoView({ block: "start" });
+  sec.classList.remove("flash"); void sec.offsetWidth; sec.classList.add("flash");
+}
+function navLink(text, page, id) {
+  const a = el("a"); a.href = "#" + id; a.textContent = text;
+  a.addEventListener("click", e => { e.preventDefault(); go(page, id); });
+  nav.append(a);
+}
+const navGroup = t => { const d = el("div", "grp"); d.textContent = t; nav.append(d); };
+
+/* ---------- problems ---------- */
+const TIERS = ["Hint 1", "Hint 2", "Solution"];
+$("#scale").textContent = "Difficulty: " + C.difficulty_scale;
+const topics = [], byTopic = {};
+for (const p of C.problems) {
+  if (!byTopic[p.topic]) { byTopic[p.topic] = []; topics.push(p.topic); }
+  byTopic[p.topic].push(p);
+}
+const st = id => S.probs[id] || { o: [0, 0, 0], u: 0 };
+function card(p) {
+  const a = el("div", "prob"); a.id = "prob-" + p.id;
+  const hd = el("div", "head");
+  const d = el("span", "diff d" + p.difficulty); d.textContent = "D" + p.difficulty; d.title = p.difficulty_reason || "";
+  const src = el("span", "tag"); src.textContent = p.source;
+  const cl = el("a"); cl.href = "#concept-" + p.concept_id; cl.textContent = "Concept";
+  cl.addEventListener("click", e => { e.preventDefault(); go("concepts", "concept-" + p.concept_id); });
+  const rs = el("button"); rs.textContent = "Reset";
+  hd.append(d, src, cl, el("span", "sp"), rs);
+  const tiers = el("div", "tiers");
+  const btns = TIERS.map(() => el("button"));
+  const stuck = el("button", "stuck"); stuck.textContent = "I'm still stuck";
+  tiers.append(...btns, stuck);
+  const sol = p.solution + `<p class="goals">Source: ${p.solution_source === "generated"
+      ? 'generated <span class="badge">generated, verified</span>' : esc(p.solution_source)}</p>`;
+  const panels = [p.hint1, p.hint2, sol].map((h, i) => {
+    const x = el("div", "panel"); const l = el("div", "lbl"); l.textContent = TIERS[i];
+    x.append(l, el("div", null, h)); return x;
+  });
+  a.append(hd, el("div", "stmt", p.statement_html), tiers, ...panels);
+
+  function paint() {
+    const s = st(p.id);
+    btns.forEach((b, t) => {
+      const open = !C.locking || t === 0 || s.u >= t;
+      b.disabled = !open;
+      b.textContent = (open ? "" : "🔒 ") + TIERS[t];
+      b.setAttribute("aria-expanded", String(open && !!s.o[t]));
+      panels[t].hidden = !(open && s.o[t]);
+    });
+    stuck.hidden = !C.locking || !s.o[0] || s.u >= 2;
+  }
+  const set = s => { S.probs[p.id] = s; save(); paint(); };
+  btns.forEach((b, t) => b.onclick = () => { const s = st(p.id); s.o[t] = s.o[t] ? 0 : 1; set(s); });
+  stuck.onclick = () => { const s = st(p.id); if (s.u < 2) { s.u++; s.o[s.u] = 1; } set(s); };
+  rs.onclick = () => { delete S.probs[p.id]; save(); paint(); };
+  paint();
+  return a;
+}
+/* ---------- concepts ---------- */
+const clist = $("#clist");
+let lastGroup = null;
+navGroup("Concepts");
+for (const c of C.concepts) {
+  if (c.group && c.group !== lastGroup) { navGroup(c.group); lastGroup = c.group; }
+  const sec = el("section", "topic"); sec.id = "concept-" + c.id;
+  const h = el("h2"); h.textContent = c.title;
+  const src = el("div", "srcs", c.sources.map(s => `<span class="tag">Source: ${esc(s)}</span>`).join(""));
+  sec.append(h, el("div", "body", c.body_html), src);
+  clist.append(sec);
+  navLink(c.title, "concepts", sec.id);
+}
+
+const plist = $("#plist");
+navGroup("Problems");
+topics.forEach((t, i) => {
+  const sec = el("section", "topic"); sec.id = "ptopic-" + i;
+  const h = el("h2"); h.textContent = t; sec.append(h);
+  for (const p of byTopic[t].slice().sort((a, b) => a.difficulty - b.difficulty)) sec.append(card(p));
+  plist.append(sec);
+  navLink(t, "problems", sec.id);
+});
+
+/* search: wrap matches in <mark>, step with next/prev */
+let hits = [], hi = -1;
+function search(q) {
+  clist.querySelectorAll("mark.hit").forEach(m => { const p = m.parentNode; m.replaceWith(m.textContent); p.normalize(); });
+  hits = []; hi = -1;
+  const ql = q.trim().toLowerCase();
+  if (ql) {
+    const tw = document.createTreeWalker(clist, NodeFilter.SHOW_TEXT,
+      { acceptNode: n => n.parentNode.closest("svg, .katex, .katex-error") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+    for (const n of nodes) {
+      const s = n.nodeValue, low = s.toLowerCase(); let i, pos = 0, frag = null;
+      while ((i = low.indexOf(ql, pos)) > -1) {
+        frag = frag || document.createDocumentFragment();
+        frag.append(s.slice(pos, i));
+        const m = el("mark", "hit"); m.textContent = s.slice(i, i + ql.length);
+        frag.append(m); hits.push(m); pos = i + ql.length;
+      }
+      if (frag) { frag.append(s.slice(pos)); n.replaceWith(frag); }
+    }
+  }
+  step(1);
+}
+function step(d) {
+  if (!hits.length) { $("#hitn").textContent = $("#q").value.trim() ? "0 / 0" : ""; return; }
+  if (hits[hi]) hits[hi].classList.remove("cur");
+  hi = (hi + d + hits.length) % hits.length;
+  hits[hi].classList.add("cur");
+  hits[hi].scrollIntoView({ block: "center" });
+  $("#hitn").textContent = `${hi + 1} / ${hits.length}`;
+}
+$("#q").addEventListener("input", e => search(e.target.value));
+$("#q").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); step(e.shiftKey ? -1 : 1); } });
+$("#next").onclick = () => step(1);
+$("#prev").onclick = () => step(-1);
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+    e.preventDefault();
+    if (!S.pages.concepts) { S.pages.concepts = true; applyPages(); }
+    $("#q").focus();
+  }
+});
+
+/* ---------- equation sheet ---------- */
+const sh = C.equation_sheet, box = $("#sheet");
+navGroup("Equation sheet");
+navLink("Equation sheet", "sheet", "pg-sheet");
+if (sh.mode === "embed") {
+  const bin = atob(sh.data_uri.split(",")[1]), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const url = URL.createObjectURL(new Blob([u8], { type: "application/pdf" }));
+  box.innerHTML = `<div class="sheet-tools"><a href="${url}" target="_blank" rel="noopener">Open PDF in a new tab</a></div>`;
+  const f = el("iframe"); f.id = "pdf"; f.src = url; f.title = "Equation sheet"; box.append(f);
+} else if (sh.mode === "generated") {
+  const tools = el("div", "sheet-tools");
+  const b = el("button"); b.textContent = "Print sheet";
+  b.onclick = () => { document.body.classList.add("print-sheet"); window.print(); };
+  tools.append(b, document.createTextNode(sh.sides ? `Allowed: ${sh.sides} printed side${sh.sides > 1 ? "s" : ""} (letter)` : ""));
+  box.append(tools, el("div", "sheet", sh.html));
+} else {
+  const p = el("p", "goals"); p.textContent = sh.note; box.append(p);
+}
+addEventListener("afterprint", () => document.body.classList.remove("print-sheet"));
+
+/* ---------- LaTeX ---------- */
+try {
+  renderMathInElement(document.body, {
+    delimiters: [{ left: "$$", right: "$$", display: true }, { left: "\\[", right: "\\]", display: true },
+                 { left: "$", right: "$", display: false }, { left: "\\(", right: "\\)", display: false }],
+    throwOnError: false, ignoredClasses: ["no-tex"] });
+} catch (e) { console.error("KaTeX not loaded", e); }
+
+/* ---------- timer ---------- */
+const T = S.timer, tw = $("#timer");
+let actx = null, rang = false;
+$("#tmin").value = T.min; $("#tbeep").checked = !!T.beep;
+const left = () => T.end ? Math.max(0, T.end - Date.now()) : (T.left != null ? T.left : T.min * 60000);
+function tick() {
+  const ms = left(), s = Math.ceil(ms / 1000);
+  $("#tdisp").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  tw.classList.toggle("run", !!T.end);
+  if (T.end && ms === 0) { T.end = null; T.left = 0; save(); alarm(); }
+}
+function alarm() {
+  tw.classList.add("alarm"); $("#tdisp").textContent = "Time!";
+  if (!T.beep || rang) return; rang = true;
+  try {
+    actx = actx || new AudioContext();
+    for (let i = 0; i < 3; i++) {
+      const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + i * 0.45;
+      o.frequency.value = 880; g.gain.setValueAtTime(0.25, t0); g.gain.setValueAtTime(0, t0 + 0.3);
+      o.connect(g).connect(actx.destination); o.start(t0); o.stop(t0 + 0.32);
+    }
+  } catch (e) {}
+}
+$("#tstart").onclick = () => {
+  try { actx = actx || new AudioContext(); } catch (e) {}
+  if (!T.end && left() > 0) { T.end = Date.now() + left(); T.left = null; tw.classList.remove("alarm"); rang = false; save(); }
+  tick();
+};
+$("#tpause").onclick = () => { if (T.end) { T.left = left(); T.end = null; save(); } tick(); };
+$("#treset").onclick = () => { T.end = null; T.left = null; rang = false; tw.classList.remove("alarm"); save(); tick(); };
+$("#tmin").onchange = e => { T.min = Math.max(1, +e.target.value || 1); if (!T.end) T.left = null; save(); tick(); };
+$("#tbeep").onchange = e => { T.beep = e.target.checked; save(); };
+setInterval(() => { if (!tw.classList.contains("alarm")) tick(); }, 250);
+tick();
+</script>
+</body>
+</html>
